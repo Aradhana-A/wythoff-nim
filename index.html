@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wythoff Nim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Wythoff Nim</h1>
+
+    <div id="setupScreen" class="card">
+
+        <h2>Choose Game Mode</h2>
+       
+        <div class="rules card">
+
+    <h3>How to Play</h3>
+
+    <p>
+        • There are two piles of coins.<br>
+        • On each turn, a player can remove coins from one pile,
+        or remove the same number of coins from both piles.<br>
+        • You must remove at least one coin every turn.<br>
+        • The player who removes the last coin wins!
+    </p>
+
+</div>
+
+        <div class="modeSelect">
+
+            <label>
+                <input
+                    type="radio"
+                    name="mode"
+                    value="human"
+                    checked
+                >
+                Two Player
+            </label>
+
+            <label>
+                <input
+                    type="radio"
+                    name="mode"
+                    value="ai"
+                >
+                Against Perfect AI
+            </label>
+
+        </div>
+
+        <div class="inputGroup">
+            <label for="pileAInput">Initial Pile A</label>
+            <input
+                type="number"
+                id="pileAInput"
+                min="0"
+                value="10"
+            >
+        </div>
+                <div class="inputGroup">
+            <label for="pileBInput">Initial Pile B</label>
+            <input
+                type="number"
+                id="pileBInput"
+                min="0"
+                value="7"
+            >
+        </div>
+
+        <button id="startBtn">
+            Start Game
+        </button>
+
+    </div>
+
+    <div id="gameScreen" class="hidden">
+
+        <div class="card">
+
+            <h2 id="turnDisplay">
+                Player 1's Turn
+            </h2>
+
+            <p id="statusText">
+    Remove coins from one pile or the same number from both piles.
+</p>
+
+<p id="moveDisplay">
+    Last Move: None
+</p>
+
+        </div>
+
+        <div class="piles">
+
+            <div class="card pileCard">
+
+                <h3>Pile A</h3>
+
+                <div id="pileACount" class="count">
+                    10
+                </div>
+
+                <div id="pileAVisual" class="coins"></div>
+
+                <label for="removeA">
+                    Coins to remove
+                </label>
+
+                <input
+                    type="number"
+                    id="removeA"
+                    min="0"
+                    value="0"
+                >
+            </div>
+                        <div class="card pileCard">
+
+                <h3>Pile B</h3>
+
+                <div id="pileBCount" class="count">
+                    7
+                </div>
+
+                <div id="pileBVisual" class="coins"></div>
+
+                <label for="removeB">
+                    Coins to remove
+                </label>
+
+                <input
+                    type="number"
+                    id="removeB"
+                    min="0"
+                    value="0"
+                >
+            </div>
+
+        </div>
+
+        <div class="card controls">
+
+            <button id="submitMoveBtn">
+                Submit Move
+            </button>
+
+            <button id="restartBtn">
+                Restart Game
+            </button>
+
+        </div>
+        <div id="winPopup">
+
+    <div class="winBox">
+
+        <h2 id="winnerText">
+            🎉 Winner!
+        </h2>
+
+        <p>Great game!</p>
+
+        <button id="popupRestartBtn">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

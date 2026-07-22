@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eee6ff;
+    color: #333;
+    transition: background-color 0.4s ease;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #5d3ea8;
+}
+
+h2,
+h3 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hidden {
+    display: none;
+}
+
+.modeSelect {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.modeSelect label {
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.inputGroup {
+    margin: 18px 0;
+}
+
+.inputGroup label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.inputGroup input,
+.pileCard input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #7b5ce1;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #6546d4;
+}
+
+.piles {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pileCard {
+    flex: 1;
+    min-width: 280px;
+}
+
+.count {
+    text-align: center;
+    font-size: 34px;
+    font-weight: bold;
+    color: #5d3ea8;
+    margin: 10px 0;
+}
+
+.coins {
+    min-height: 70px;
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.6;
+    word-wrap: break-word;
+    margin-bottom: 18px;
+}
+
+.controls {
+    text-align: center;
+}
+
+.controls button {
+    display: inline-block;
+    margin: 10px;
+}
+#turnDisplay {
+    color: #4a2ea6;
+    transition: color 0.3s;
+}
+
+#statusText {
+    text-align: center;
+    font-size: 16px;
+    margin-top: 10px;
+    min-height: 24px;
+    color: #555;
+}
+
+.player1Turn {
+    background-color: #eee6ff;
+}
+
+.player2Turn {
+    background-color: #dff3ff;
+}
+
+.aiTurn {
+    background-color: #dff3ff;
+}
+
+input[type="radio"] {
+    margin-right: 6px;
+}
+
+input[type="number"] {
+    outline: none;
+}
+
+input[type="number"]:focus {
+    border-color: #7b5ce1;
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .piles {
+        flex-direction: column;
+    }
+
+    .pileCard {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .controls button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .coins {
+        font-size: 22px;
+    }
+}
+#moveDisplay {
+
+    text-align: center;
+    margin-top: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #7b5ce1;
+
+    background: #f5f0ff;
+
+    padding: 8px;
+
+    border-radius: 8px;
+
+}
+#winPopup {
+
+    display: none;
+
+    position: fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background: rgba(0,0,0,0.25);
+
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+.winBox {
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,0.2);
+
+
+    animation: popup 0.4s ease;
+
+}
+
+
+@keyframes popup {
+
+    from {
+
+        transform:scale(0.5);
+
+        opacity:0;
+
+    }
+
+    to {
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+#popupRestartBtn {
+
+    margin-top: 20px;
+
+}
