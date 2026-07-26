@@ -514,40 +514,40 @@ function isColdPosition(a, b) {
     return diff === golden;
 
 }
-// fullscreenBtn.addEventListener("click", () => {
-
-//     if (!document.fullscreenElement) {
-
-//         document.documentElement.requestFullscreen();
-
-//     }
-
-//     else {
-
-//         document.exitFullscreen();
-
-//     }
-
-// });
-// document.addEventListener("fullscreenchange", () => {
-
-//     if (document.fullscreenElement) {
-
-//         fullscreenBtn.innerHTML = "⤢";
-
-//         fullscreenBtn.title = "Exit Full Screen";
-
-//     }
-
-//     else {
-
-//         fullscreenBtn.innerHTML = "⛶";
-
-//         fullscreenBtn.title = "Enter Full Screen";
-
-//     }
-
-// });
 fullscreenBtn.addEventListener("click", () => {
-    alert("Clicked!");
+
+    if (!document.fullscreenElement) {
+
+        document.documentElement.requestFullscreen();
+
+    }
+
+    else {
+
+        document.exitFullscreen();
+
+    }
+
 });
+document.addEventListener("fullscreenchange", () => {
+
+    if (document.fullscreenElement) {
+
+        fullscreenBtn.innerHTML = "⤢";
+
+        fullscreenBtn.title = "Exit Full Screen";
+
+    }
+
+    else {
+
+        fullscreenBtn.innerHTML = "⛶";
+
+        fullscreenBtn.title = "Enter Full Screen";
+
+    }
+
+});
+// fullscreenBtn.addEventListener("click", () => {
+//     alert("Clicked!");
+// });
