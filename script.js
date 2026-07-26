@@ -31,7 +31,7 @@ const removeB = document.getElementById("removeB");
 
 const turnDisplay = document.getElementById("turnDisplay");
 const statusText = document.getElementById("statusText");
-
+const fullscreenBtn = document.getElementById("fullscreenBtn");
 
 // Start game button
 
@@ -514,3 +514,37 @@ function isColdPosition(a, b) {
     return diff === golden;
 
 }
+fullscreenBtn.addEventListener("click", () => {
+
+    if (!document.fullscreenElement) {
+
+        document.documentElement.requestFullscreen();
+
+    }
+
+    else {
+
+        document.exitFullscreen();
+
+    }
+
+});
+document.addEventListener("fullscreenchange", () => {
+
+    if (document.fullscreenElement) {
+
+        fullscreenBtn.innerHTML = "⤢";
+
+        fullscreenBtn.title = "Exit Full Screen";
+
+    }
+
+    else {
+
+        fullscreenBtn.innerHTML = "⛶";
+
+        fullscreenBtn.title = "Enter Full Screen";
+
+    }
+
+});
